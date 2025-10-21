@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sleeve Entry Form</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f9f9f9;
+    }
+    h2 {
+        text-align: center;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="color"],
+    input[type="file"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px 15px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+    }
+    button:hover {
+        background-color: #45a049;
+    }
+
+    /* Divider line between sleeves */
+    .sleeve-divider {
+        border: none;
+        border-top: 2px dashed #ccc;
+        margin: 25px 0;
+    }
+</style>
+</head>
+<body>
+    <h2>Sleeve Parameters</h2>
+
+    <div id="formsContainer">
+        <div class="sleeve-form">
+            <label for="sleeveName">Sleeve Name</label>
+            <input type="text" name="sleeveName" placeholder="ABC Regular® Sleeve" required>
+
+            <label for="articleNumber">Article Number</label>
+            <input type="text" name="articleNumber" placeholder="001.0815-Example" required>
+
+            <label for="bodyDiameter">Body Diameter (Catalog Value) (mm)</label>
+            <input type="text" name="bodyDiameter" placeholder="7" required>
+
+            <label for="minCollarDiameter">Minimum Collar Diameter (mm)</label>
+            <input type="text" name="minCollarDiameter" placeholder="6.5" required>
+
+            <label for="maxCollarDiameter">Maximum Collar Diameter (mm)</label>
+            <input type="text" name="maxCollarDiameter" placeholder="7.4" required>
+
+            <label for="innerDiameter">Inner Diameter (mm)</label>
+            <input type="text" name="innerDiameter" placeholder="5.5" required>
+
+            <label for="sleeveHeight">Sleeve Height (mm)</label>
+            <input type="text" name="sleeveHeight" placeholder="5" required>
+
+            <label for="collarHeight">Collar Height (mm)</label>
+            <input type="text" name="collarHeight" placeholder="0.5" required>
+
+            <label for="colorCode">Color Coding (RGB format)</label>
+            <input type="text" name="colorCode" placeholder="0, 176, 240" required>
+
+            <label for="stlFile">STL File Name (.stl file)</label>
+            <input type="text" name="stlFile" placeholder="ExampleSleeve.stl" required>
+        </div>
+    </div>
+
+    <button id="addSleeveBtn">➕ Add Sleeves</button>
+
+    <script>
+        const formsContainer = document.getElementById('formsContainer');
+        const addSleeveBtn = document.getElementById('addSleeveBtn');
+
+        addSleeveBtn.addEventListener('click', () => {
+            // Create a divider
+            const divider = document.createElement('hr');
+            divider.classList.add('sleeve-divider');
+
+            // Clone the existing form
+            const newForm = formsContainer.firstElementChild.cloneNode(true);
+
+            // Reset all input values in the new form
+            newForm.querySelectorAll('input').forEach(input => {
+                input.value = '';
+            });
+
+            // Append divider + new form
+            formsContainer.appendChild(divider);
+            formsContainer.appendChild(newForm);
+        });
+    </script>
+</body>
+</html>
